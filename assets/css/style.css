@@ -295,7 +295,8 @@ a.crumb:hover, .crumb a:hover { color: var(--ink); }
   .intro { padding: 40px 0 36px; }
   .intro h1 { font-size: 42px; }
   .intro p { font-size: 17px; }
-  .track { gap: 10px; }
+  .track { gap: 14px 12px; flex-wrap: wrap; }
+  .seg { flex-grow: 0 !important; flex-basis: auto; width: calc(var(--n) * 22px); min-width: 48px; }
   .seg-name { font-size: 12px; }
   .stop { width: 13px; height: 13px; border-width: 3px; }
   .course-head h1 { font-size: 34px; }

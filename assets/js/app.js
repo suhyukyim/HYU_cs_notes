@@ -54,7 +54,7 @@ function trackHtml(sem, course) {
     return `<div class="track is-draft" aria-hidden="true"><span class="track-draft">정리 중</span></div>`;
   }
   return `<ol class="track" aria-label="${h(course.title)} 강의 흐름">${partsOf(course).map(p => `
-      <li class="seg" style="flex-grow:${p.notes.length}">
+      <li class="seg" style="flex-grow:${p.notes.length};--n:${p.notes.length}">
         <ol class="stops">${p.notes.map(n => `
           <li><a class="stop" href="${noteHref(sem, course, n)}" title="${h(n.label)} ${h(n.title)}"><span class="visually-hidden">${h(n.label)} ${h(n.title)}</span></a></li>`).join('')}
         </ol>
