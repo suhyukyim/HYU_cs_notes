@@ -1,0 +1,2 @@
+{ "slug": "sysprog", "title": "시스템프로그래밍", "short": "시프", "order": 2, "color": "#0E7C72", "status": "draft",
+  "summary": "APUE 교재로 유닉스의 파일, 프로세스, 시그널을 시스템 콜 수준에서 다루는 과목.", "flow": [] }

@@ -1,0 +1,2 @@
+{ "slug": "csp", "title": "창의적 소프트웨어 프로그래밍", "short": "창소프", "order": 4, "color": "#A83A7E", "status": "draft",
+  "summary": "C 복습에서 시작해 C++의 객체지향, 템플릿, STL까지 가는 과목.", "flow": [] }
