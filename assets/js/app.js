@@ -207,7 +207,7 @@ async function viewNote(semId, slug, noteId) {
   }));
 
   // "조교가 짚은 것", "헷갈렸던 것" 섹션은 상자로 묶는다
-  const CALLOUTS = [['조교', 'callout-ta'], ['헷갈렸던', 'callout-confuse']];
+  const CALLOUTS = [['조교', 'callout-ta'], ['교수님', 'callout-ta'], ['헷갈렸던', 'callout-confuse']];
   [...prose.querySelectorAll(':scope > h2')].forEach(h2 => {
     const kind = CALLOUTS.find(([word]) => h2.textContent.trim().startsWith(word));
     if (!kind) return;
