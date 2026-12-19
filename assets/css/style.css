@@ -266,6 +266,15 @@ a.crumb:hover, .crumb a:hover { color: var(--ink); }
 .math-block { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .prose .katex { font-size: 1.05em; }
 
+.callout {
+  margin: 2.6em 0 0; padding: 4px 24px 16px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--rule);
+}
+.callout > h2 { margin-top: 0.7em; font-size: 22px; }
+.callout-ta { border-left: 6px solid var(--c-line, var(--c)); }
+.callout-confuse { border-left: 6px solid #c28a1c; }
+.callout + .callout { margin-top: 1.4em; }
+
 .private-asset {
   display: block; margin: 10px 0; padding: 9px 14px;
   border: 1.5px dashed var(--rule); border-radius: 6px;

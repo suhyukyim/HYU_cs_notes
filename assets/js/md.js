@@ -42,12 +42,24 @@ const inlineMath = {
   renderer(t) { return tex(t.text, false); },
 };
 
-const isRelative = href => href && !/^([a-z]+:|\/|#)/i.test(href);
+// 한국어에서 흔한 **강조(괄호)**를, **"인용"**이다 처럼 닫는 ** 앞이 문장부호이고 뒤에 바로 글자가 오면
+// CommonMark 규칙상 굵게가 안 닫힌다. 그 경우만 따로 잡아서 굵게 처리한다.
+const strongFix = {
+  name: 'strongFix', level: 'inline',
+  start(src) { const i = src.indexOf('**'); return i < 0 ? undefined : i; },
+  tokenizer(src) {
+    const m = /^\*\*(?!\s)([^*\n]*?[)\]"'.,:;?!~`’”])\*\*(?=[가-힣A-Za-z0-9])/.exec(src);
+    if (m) return { type: 'strongFix', raw: m[0], text: m[1], tokens: this.lexer.inlineTokens(m[1]) };
+  },
+  renderer(t) { return `<strong>${this.parser.parseInline(t.tokens)}</strong>`; },
+};
+
+const isRelative =href => href && !/^([a-z]+:|\/|#)/i.test(href);
 
 // opts: { assetBase, showPrivateAssets }
 export function renderMarkdown(source, opts = {}) {
   const md = new Marked({ gfm: true, breaks: false });
-  md.use({ extensions: [blockMath, inlineMath] });
+  md.use({ extensions: [blockMath, inlineMath, strongFix] });
   md.use({
     renderer: {
       // 노트 안의 <쿼리> 같은 꺾쇠는 태그가 아니라 글자로 보여준다

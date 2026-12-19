@@ -206,6 +206,22 @@ async function viewNote(semId, slug, noteId) {
     img.replaceWith(span);
   }));
 
+  // "조교가 짚은 것", "헷갈렸던 것" 섹션은 상자로 묶는다
+  const CALLOUTS = [['조교', 'callout-ta'], ['헷갈렸던', 'callout-confuse']];
+  [...prose.querySelectorAll(':scope > h2')].forEach(h2 => {
+    const kind = CALLOUTS.find(([word]) => h2.textContent.trim().startsWith(word));
+    if (!kind) return;
+    const box = document.createElement('section');
+    box.className = `callout ${kind[1]}`;
+    h2.before(box);
+    let el = h2;
+    while (el && !(el !== h2 && el.tagName === 'H2')) {
+      const next = el.nextElementSibling;
+      box.appendChild(el);
+      el = next;
+    }
+  });
+
   const heads = [...prose.querySelectorAll('h2, h3')];
   heads.forEach((el, i) => { el.id = `s-${i + 1}`; });
   const toc = app.querySelector('.toc');
