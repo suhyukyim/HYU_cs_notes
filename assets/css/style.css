@@ -261,6 +261,9 @@ a.crumb:hover, .crumb a:hover { color: var(--ink); }
 .code-lang { position: absolute; top: 6px; right: 10px; font-size: 11px; color: var(--faint); font-family: var(--mono); }
 .table-wrap { overflow-x: auto; margin: 1.1em 0; }
 .prose table { border-collapse: collapse; font-size: 15px; line-height: 1.55; min-width: 60%; }
+.prose th, .prose td { word-break: keep-all; overflow-wrap: normal; }
+.prose td code, .prose th code { white-space: nowrap; }
+@media (max-width: 640px) { .prose td, .prose th { min-width: 4.5em; } }
 .prose th, .prose td { border: 1px solid var(--rule); padding: 7px 11px; text-align: left; vertical-align: top; }
 .prose th { background: var(--surface); font-weight: 650; }
 .math-block { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
