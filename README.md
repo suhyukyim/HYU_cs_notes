@@ -1,50 +1,24 @@
-# 임수혁의 학기 노트
+# HYU CS Notes
 
-학기마다 들은 과목을 정리해서, 강의가 어떤 흐름으로 이어지는지 보이게 모아 두는 사이트입니다.
-Vanilla JS로만 만들었고, 서버나 빌드 도구는 필요 없습니다.
+한양대학교 컴퓨터소프트웨어학부 임수혁의 과목 정리 노트입니다.
+학기마다 들은 과목을 제 말로 다시 정리하고, 강의가 어떤 순서로 이어지는지 보이게 모아 둡니다.
 
-## 폴더 구조
+## 2026년 2학기
 
-```
-content/<학기>/semester.json            학기 이름과 소개
-content/<학기>/<과목>/course.json       과목 정보와 강의 흐름(flow)
-content/<학기>/<과목>/notes/*.md        공개 노트 (front matter의 visibility: public 필수)
-private/<학기>/<과목>/notes/            비공개 자료 (git에 안 올라감)
-scripts/build-manifest.mjs              목록 파일 생성
-```
+| 과목 | 내용 | 상태 |
+| --- | --- | --- |
+| [데이터베이스시스템](2026-2/DB/) | SQL로 질의하고, ER과 정규화로 설계하고, 인덱스와 관계 대수로 실행을 이해하는 과목. | 정리 13편 |
+| [시스템프로그래밍](2026-2/시프/) | APUE 교재로 유닉스의 파일, 프로세스, 시그널을 시스템 콜 수준에서 다루는 과목. | 정리 중 |
+| [컴퓨터비전](2026-2/컴비/) | 필터링에서 특징점 검출(Harris), 기술자(SIFT)와 매칭까지 이어지는 과목. | 정리 중 |
+| [창의적 소프트웨어 프로그래밍](2026-2/창소프/) | C 복습에서 시작해 C++의 객체지향, 템플릿, STL까지 가는 과목. | 정리 중 |
 
-## 노트 추가하기
+<details>
+<summary>데이터베이스시스템 강의 흐름 펼치기</summary>
 
-1. `content/2026-2/<과목>/notes/`에 md 파일을 넣고, 맨 위에 front matter를 붙입니다.
+1. **질의**: [lec01 관계형 모델 입문](2026-2/DB/lec01_관계형_모델_입문.md), [lec02 SQL 기초](2026-2/DB/lec02_SQL_기초.md), [lec03 조인](2026-2/DB/lec03_조인.md), [lec04 NULL과 외부 조인](2026-2/DB/lec04_NULL과_외부_조인.md), [lec05 집계](2026-2/DB/lec05_집계.md), [lec06 서브쿼리](2026-2/DB/lec06_서브쿼리.md), [교재 SQL 1~3](2026-2/DB/교재_SQL_1_3.md)
+2. **설계**: [교재 데이터 모델링](2026-2/DB/교재_데이터_모델링.md), [lec07 개념 설계와 ER 다이어그램](2026-2/DB/lec07_개념_설계와_ER_다이어그램.md), [lec08 정규화](2026-2/DB/lec08_정규화.md)
+3. **실행**: [lec09 물리 설계와 인덱스](2026-2/DB/lec09_물리_설계와_인덱스.md), [lec10–11 관계 대수](2026-2/DB/lec10-11_관계_대수.md), [lec12 카디널리티 추정](2026-2/DB/lec12_카디널리티_추정.md)
 
-   ```
-   ---
-   title: 정규화
-   label: lec08
-   course: db
-   type: 정리본
-   order: 8
-   tags: [FD, BCNF]
-   visibility: public
-   summary: 이상 현상, 함수 종속성, 클로저, BCNF 분해
-   ---
-   ```
+</details>
 
-2. 강의 흐름에 넣으려면 `course.json`의 `flow`에 노트 id(파일 이름)를 추가합니다.
-3. `node scripts/build-manifest.mjs`를 실행합니다.
-4. 커밋하고 push하면 GitHub Pages에 반영됩니다.
-
-## 내 컴퓨터에서 보기
-
-```
-node scripts/build-manifest.mjs
-python -m http.server 8000
-```
-
-브라우저에서 http://localhost:8000 을 엽니다. 파일을 더블클릭해서 열면 동작하지 않습니다.
-
-## 공개와 비공개
-
-- 노트 본문의 상대 경로 이미지(`image/lec08/…png`)는 강의 슬라이드 캡처라서 `private/<학기>/<과목>/notes/image/`에 둡니다.
-- 내 컴퓨터에서는 `manifest.local.json`이 있어서 그림까지 보이고, 배포본에서는 그 자리에 안내 문구가 나옵니다.
-- `content/` 안의 노트에 `visibility: public`이 없으면 목록에서 빠지고 경고가 나옵니다. 비공개 노트는 `private/`에 두세요.
+강의 슬라이드 원본과 캡처는 싣지 않습니다.
